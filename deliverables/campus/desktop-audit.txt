@@ -1,0 +1,65 @@
+models\student-f.glb
+bones 16 roots [{'children': [16, 15], 'name': 'White Person Rig'}]
+(2048, 2048) PNG 8613d242b2
+(2048, 2048) PNG c73db6cf0d
+(2048, 2048) PNG a4ba266ffe
+v,f 216532 198022 Nmaxerr 5.9604645e-08 UV 0.0009999871 0.999 W 0.0 1.1920929e-07 extent [0.5484069  1.2721354  0.67079806]
+zero tiny uvzero reversed area [0.0000000e+00 1.0000000e+00 6.8140000e+03 5.2830000e+03 2.2033686e+00]
+masters\student-f-100x.glb
+bones 16 roots [{'children': [16, 15], 'name': 'White Person Rig'}]
+(2048, 2048) PNG 8613d242b2
+(2048, 2048) PNG c73db6cf0d
+(2048, 2048) PNG a4ba266ffe
+v,f 10917361 19802200 Nmaxerr 1.1920929e-07 UV 0.0009999871 0.999 W 0.0 1.1920929e-07 extent [0.5487256 1.2723339 0.6708571]
+zero tiny uvzero reversed area [0.00000000e+00 1.08000000e+02 6.81400000e+05 6.82475000e+05
+ 2.22186438e+00]
+ratio 100.0 metadata,bind,images [True, True, True] area ratio 1.008394321328683
+models\student-m.glb
+bones 16 roots [{'children': [16, 15], 'name': 'White Person Rig'}]
+(2048, 2048) PNG ba2aea5417
+(2048, 2048) PNG 826cf7a484
+(2048, 2048) PNG deab33ad67
+v,f 167086 136034 Nmaxerr 5.9604645e-08 UV 0.0009999275 0.9990001 W 0.0 1.1920929e-07 extent [0.5700443 1.2608356 0.6573017]
+zero tiny uvzero reversed area [0.00000000e+00 0.00000000e+00 7.76000000e+02 2.13700000e+03
+ 1.74290987e+00]
+masters\student-m-100x.glb
+bones 16 roots [{'children': [16, 15], 'name': 'White Person Rig'}]
+(2048, 2048) PNG ba2aea5417
+(2048, 2048) PNG 826cf7a484
+(2048, 2048) PNG deab33ad67
+v,f 7629382 13603400 Nmaxerr 1.1920929e-07 UV 0.0009999275 0.9990001 W 0.0 1.1920929e-07 extent [0.5700458  1.261329   0.65749586]
+zero tiny uvzero reversed area [0.00000000e+00 0.00000000e+00 7.74400000e+04 3.24625000e+05
+ 1.75735527e+00]
+ratio 100.0 metadata,bind,images [True, True, True] area ratio 1.0082880930424847
+models\teacher-f.glb
+bones 16 roots [{'children': [16, 15], 'name': 'White Person Rig'}]
+(2048, 2048) PNG a8c6fee76a
+(2048, 2048) PNG b3cd150871
+(2048, 2048) PNG 6e916f2905
+v,f 122714 114082 Nmaxerr 5.9604645e-08 UV 0.0009999871 0.9990001 W 0.0 1.1920929e-07 extent [0.5717099 1.2075589 0.6506846]
+zero tiny uvzero reversed area [0.0000000e+00 0.0000000e+00 6.8140000e+03 1.2920000e+03 1.7257287e+00]
+masters\teacher-f-100x.glb
+bones 16 roots [{'children': [16, 15], 'name': 'White Person Rig'}]
+(2048, 2048) PNG a8c6fee76a
+(2048, 2048) PNG b3cd150871
+(2048, 2048) PNG 6e916f2905
+v,f 6284276 11408200 Nmaxerr 1.1920929e-07 UV 0.0009999871 0.9990001 W 0.0 1.1920929e-07 extent [0.57205987 1.2076818  0.6509954 ]
+zero tiny uvzero reversed area [0.00000000e+00 0.00000000e+00 6.81402000e+05 1.92387000e+05
+ 1.73714926e+00]
+ratio 100.0 metadata,bind,images [True, True, True] area ratio 1.0066178174902307
+models\teacher-m.glb
+bones 16 roots [{'children': [16, 15], 'name': 'White Person Rig'}]
+(2048, 2048) PNG 29683a6ec4
+(2048, 2048) PNG 5e833ef823
+(2048, 2048) PNG 2e0ac119ef
+v,f 134233 116480 Nmaxerr 1.1920929e-07 UV 0.0009999275 0.999 W 0.0 1.1920929e-07 extent [0.59113145 1.2422891  0.64696985]
+zero tiny uvzero reversed area [0.00000000e+00 0.00000000e+00 0.00000000e+00 2.34100000e+03
+ 1.72491975e+00]
+masters\teacher-m-100x.glb
+bones 16 roots [{'children': [16, 15], 'name': 'White Person Rig'}]
+(2048, 2048) PNG 29683a6ec4
+(2048, 2048) PNG 5e833ef823
+(2048, 2048) PNG 2e0ac119ef
+v,f 6477082 11648000 Nmaxerr 1.1920929e-07 UV 0.0009999275 0.999 W 0.0 1.1920929e-07 extent [0.591317  1.2424575 0.6474439]
+zero tiny uvzero reversed area [0.0000000e+00 0.0000000e+00 0.0000000e+00 3.1506800e+05 1.7375721e+00]
+ratio 100.0 metadata,bind,images [True, True, True] area ratio 1.0073350395205851

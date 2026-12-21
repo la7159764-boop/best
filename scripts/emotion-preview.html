@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>智晤圆桌 · 回答情绪与动作</title>
+<style>
+  body { margin:0 }
+  #stage { position:fixed; inset:0 }
+  nav { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); width:min(94%,680px);
+    display:flex; justify-content:center; gap:6px; flex-wrap:wrap; z-index:5 }
+  nav button { background:#fff; color:#163e43; border:1px solid #b8c5bd; border-radius:22px; padding:8px 14px; cursor:pointer }
+  nav button[aria-pressed="true"] { background:#154e4e; color:white }
+  #picker { display:flex; gap:6px; flex-wrap:wrap; max-width:95vw; position:fixed; top:12px; left:12px; z-index:6; padding:8px; border-radius:10px }
+  select { border:1px solid #abc5bd; border-radius:12px; padding:8px; background:white; color:#153d40 }
+</style>
+<div id="stage"></div>
+<div id="picker">
+<select id="actor" aria-label="选择角色">
+  <option value="teacher-postgrad">女导师</option>
+  <option value="teacher-research">男导师</option>
+  <option value="stu-postgrad-intern">女学生</option>
+  <option value="stu-research-eng">男学生</option>
+</select>
+<select id="detail" aria-label="人物面数">
+  <option value="">全身重建 · 实时</option>
+  <option value="mobile">旧版 PR #5 · 移动百倍（本地）</option>
+  <option value="desktop">旧版 PR #5 · 桌面百倍（本地）</option>
+</select>
+<select id="framing" aria-label="景别"><option value="">半身</option><option value="portrait">面部特写</option></select>
+</div>
+<nav aria-label="选择情绪，再次点击重播"></nav>
+<script type="module">
+  import { createApp, computed, h, ref, watchEffect } from 'vue'
+  import Scene from '../src/components/RoundtableScene.vue'
+  import { stageState } from '../src/services/stageState.ts'
+  import '../src/style.css'
+  const framing = ref('')
+  document.querySelector('#framing').onchange = e => { framing.value = e.target.value }
+  const picker = document.querySelector('#actor')
+  const selected = ref(picker.value)
+  picker.onchange = () => { selected.value = picker.value }
+  const role = computed(() => ({
+    id:selected.value, type:selected.value.startsWith('stu-')?'student':'teacher',
+    name:picker.selectedOptions[0].text, expertise:'', knowledgeBoundary:''
+  }))
+  const mood = ref('neutral'), turn = ref(0), detail = ref('')
+  document.querySelector('#detail').onchange = e => { detail.value = e.target.value }
+  watchEffect(() => document.body.dataset.ready = String(stageState.ready))
+  createApp({render:()=>h(Scene,{
+    key:selected.value+detail.value+framing.value, portraitPreview:!!framing.value, previewMaster:detail.value || undefined, roles:[role.value], sceneKey:'replay:mood',
+    cameraMode:'student-third-person', activeRoleId:role.value.id, turnId:String(turn.value),
+    roleActions:{[role.value.id]:'speaking'}, roleEmotions:{[role.value.id]:mood.value}, labelsVisible:false,
+  })}).mount('#stage')
+  const labels={neutral:'平静阐述',curious:'好奇追问',inspired:'兴奋分享',warm:'温和鼓励',focused:'专注分析',concerned:'谨慎回应'}
+  const lines={neutral:'我们先理清一下目前的进展。',curious:'你最希望解决的是哪一步？',
+    inspired:'这个思路很棒，可以试试看！',warm:'慢慢来，你已经有了好的开始。',
+    focused:'我们可以从这两组结果来分析。',concerned:'先别急，我们再确认一下条件。'}
+  stageState.visible=true
+  for(const [key,label] of Object.entries(labels)){
+    const button=document.createElement('button')
+    button.textContent=label
+    button.setAttribute('aria-pressed',String(key===mood.value))
+    button.onclick=()=>{
+      mood.value=key
+      turn.value++
+      stageState.speechBubble={roleId:role.value.id, roleName:role.value.name,
+        student:role.value.type==='student', text:lines[key], turnId:String(turn.value)}
+      for(const other of document.querySelectorAll('nav button')) other.setAttribute('aria-pressed',String(other===button))
+    }
+    document.querySelector('nav').appendChild(button)
+  }
+</script>
+</html>

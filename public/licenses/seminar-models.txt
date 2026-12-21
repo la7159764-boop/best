@@ -1,0 +1,46 @@
+智晤圆桌 · 咨询室
+
+起坐动作控制曲线改编自 CMU Graphics Lab Motion Capture Database，编号 143_18。
+来源 https://mocap.cs.cmu.edu/subjects/143/143_18.c3d
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+使用说明 https://mocap.cs.cmu.edu/
+曲线经过滤波、局部坐标转换、重采样并按本项目骨架进行调整。不得单独转售动捕数据。
+
+当前四套师生模型位于 anatomy/ 和 anatomy/mobile/，使用 MakeHuman 公开的 CC0 人体基网、权重和系统素材。
+基网、变形目标与骨架数据 https://github.com/makehumancommunity/mpfb2/tree/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data
+系统资产 https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+MRT 西装 https://static.makehumancommunity.org/assets/assetpacks/suits01.html
+Mika Suominen 面部形变 https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html
+CC0 全文 https://creativecommons.org/publicdomain/zero/1.0/legalcode
+项目重新设定四款人体比例、服装裁剪和碰撞、轴骨及手足骨链、蒙皮权重、身体肌群形变、着色及动作。
+当前人物头部、头发、眼镜及头部 PBR 贴图从下述 PR 分离并经过裁切、眼唇修形和表情重绑定。PR 头部不在 MakeHuman 素材的授权范围内。
+原版对照视频与历史预览中的四套师生 GLB 来自 wssss555 提交的项目 PR #5，桌面文件保留原始版本。
+https://github.com/7sevenLeaf/zhiwu-roundtable/pull/5
+源提交 fef3443c29e0776a483d4ab1c545a962a8bc059e
+历史移动文件经过保留 UV 接缝的减面和贴图缩放。原版预览使用 16 关节骨架，当前换头版使用 243 根骨骼。人物素材不适用下方的展品授权。
+
+当前咨询室的曲木椅和旧版工坊的双翼飞机、机器人、相机和越野车来自 Scenario 发布的 Scenario 3D Collection。生成模型为 Hyper3D Rodin 系列。
+作者 Scenario
+来源 https://huggingface.co/datasets/scenario-labs/3d-collection
+授权 Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+项目对源资产进行了减面、纹理压缩、尺寸与朝向调整，并在新的室内布局中组合使用。逐件模型的版本、路径和校验值见 models/rodin-sources.json。
+
+咨询室使用以下八套 Poly Haven 材质。原始贴图采用 CC0 1.0 Universal。
+授权说明 https://polyhaven.com/license
+许可全文 https://creativecommons.org/publicdomain/zero/1.0/legalcode
+oak_veneer_02  https://polyhaven.com/a/oak_veneer_02
+wool_boucle  https://polyhaven.com/a/wool_boucle
+walnut_veneer_02  https://polyhaven.com/a/walnut_veneer_02
+rough_linen  https://polyhaven.com/a/rough_linen
+poly_wool_herringbone  https://polyhaven.com/a/poly_wool_herringbone
+plastered_wall  https://polyhaven.com/a/plastered_wall
+floor_tiles_02  https://polyhaven.com/a/floor_tiles_02
+cotton_jersey  https://polyhaven.com/a/cotton_jersey
+项目将漫反射贴图嵌入 Blender 源场景并烘焙日夜光照。网页另用部分贴图制作桌面、地毯与服装纹理，经过调色、通道重组、缩放和 WebP 压缩。
+
+历史白色人物与旧版手工画像使用 Blender 在本项目中构建。场景的圆桌、展柜、拱窗和室内装饰由项目绘制。
+模型使用 Google Draco 进行压缩，解码器随项目本地提供。
+Draco 来源 https://github.com/google/draco
+授权 Apache License 2.0，全文见 draco-apache-2.0.txt。

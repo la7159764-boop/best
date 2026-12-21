@@ -1,0 +1,122 @@
+[
+  {
+    "role": "student-f",
+    "tier": "desktop",
+    "source_points": 2681,
+    "maximum_error_mm": 6.4e-05,
+    "span_ratio_xyz": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "nose_to_cheek_mm": [
+      31.225,
+      31.225
+    ]
+  },
+  {
+    "role": "student-f",
+    "tier": "mobile",
+    "source_points": 2681,
+    "maximum_error_mm": 6.4e-05,
+    "span_ratio_xyz": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "nose_to_cheek_mm": [
+      31.225,
+      31.225
+    ]
+  },
+  {
+    "role": "student-m",
+    "tier": "desktop",
+    "source_points": 2202,
+    "maximum_error_mm": 0.000157,
+    "span_ratio_xyz": [
+      1.0,
+      1.000001,
+      1.0
+    ],
+    "nose_to_cheek_mm": [
+      31.45,
+      31.45
+    ]
+  },
+  {
+    "role": "student-m",
+    "tier": "mobile",
+    "source_points": 2202,
+    "maximum_error_mm": 0.000157,
+    "span_ratio_xyz": [
+      1.0,
+      1.000001,
+      1.0
+    ],
+    "nose_to_cheek_mm": [
+      31.45,
+      31.45
+    ]
+  },
+  {
+    "role": "teacher-f",
+    "tier": "desktop",
+    "source_points": 1554,
+    "maximum_error_mm": 6.2e-05,
+    "span_ratio_xyz": [
+      1.0,
+      0.999999,
+      1.0
+    ],
+    "nose_to_cheek_mm": [
+      27.604,
+      27.604
+    ]
+  },
+  {
+    "role": "teacher-f",
+    "tier": "mobile",
+    "source_points": 1554,
+    "maximum_error_mm": 6.2e-05,
+    "span_ratio_xyz": [
+      1.0,
+      0.999999,
+      1.0
+    ],
+    "nose_to_cheek_mm": [
+      27.604,
+      27.604
+    ]
+  },
+  {
+    "role": "teacher-m",
+    "tier": "desktop",
+    "source_points": 2079,
+    "maximum_error_mm": 0.000154,
+    "span_ratio_xyz": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "nose_to_cheek_mm": [
+      23.57,
+      23.57
+    ]
+  },
+  {
+    "role": "teacher-m",
+    "tier": "mobile",
+    "source_points": 2079,
+    "maximum_error_mm": 0.000154,
+    "span_ratio_xyz": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "nose_to_cheek_mm": [
+      23.57,
+      23.57
+    ]
+  }
+]

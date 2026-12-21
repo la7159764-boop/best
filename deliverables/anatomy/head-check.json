@@ -1,0 +1,287 @@
+{
+  "baseline": "6dfac1c5d604735d8cb22fb17a129b288f24a6e4",
+  "unchanged_files": [
+    "motion.ts",
+    "articulation.ts",
+    "seating.ts",
+    "capture.ts",
+    "turntable.ts",
+    "camera.ts",
+    "room.ts",
+    "desk.ts"
+  ],
+  "models": [
+    {
+      "file": "public/anatomy/student-f.glb",
+      "identical_meshes": [
+        "Shoes",
+        "Garment",
+        "Teeth",
+        "Tongue"
+      ],
+      "identical_joints": 243,
+      "identical_body_vertices": 17348,
+      "body_cutoff_m": 1.3391,
+      "NeckJoin_triangles": 1004,
+      "HeadPR5_triangles": 76021,
+      "Dermis_matched_vertices": 104,
+      "Dermis_median_normal_dot": 1.0,
+      "HeadPR5_matched_vertices": 100,
+      "HeadPR5_median_normal_dot": 1.0,
+      "max_displacements_mm": {
+        "Blink": 8.096,
+        "Open": 17.095,
+        "Round": 7.241,
+        "Wide": 3.743,
+        "Smile": 7.339,
+        "Brow": 5.653
+      },
+      "reference_displacements_mm": {
+        "Blink": 14.856,
+        "Open": 41.658,
+        "Round": 9.228,
+        "Wide": 9.209,
+        "Smile": 19.618,
+        "Brow": 5.216
+      }
+    },
+    {
+      "file": "public/anatomy/mobile/student-f.glb",
+      "identical_meshes": [
+        "Shoes",
+        "Garment",
+        "Teeth",
+        "Tongue"
+      ],
+      "identical_joints": 243,
+      "identical_body_vertices": 4600,
+      "body_cutoff_m": 1.3405,
+      "NeckJoin_triangles": 952,
+      "HeadPR5_triangles": 74724,
+      "Dermis_matched_vertices": 52,
+      "Dermis_median_normal_dot": 1.0,
+      "HeadPR5_matched_vertices": 100,
+      "HeadPR5_median_normal_dot": 1.0,
+      "max_displacements_mm": {
+        "Blink": 8.096,
+        "Open": 17.095,
+        "Round": 7.228,
+        "Wide": 3.743,
+        "Smile": 7.331,
+        "Brow": 5.653
+      },
+      "reference_displacements_mm": {
+        "Blink": 18.081,
+        "Open": 42.26,
+        "Round": 9.501,
+        "Wide": 9.428,
+        "Smile": 20.027,
+        "Brow": 5.673
+      }
+    },
+    {
+      "file": "public/anatomy/student-m.glb",
+      "identical_meshes": [
+        "Shoes",
+        "Garment",
+        "Teeth",
+        "Tongue"
+      ],
+      "identical_joints": 243,
+      "identical_body_vertices": 17906,
+      "body_cutoff_m": 1.4368,
+      "NeckJoin_triangles": 1108,
+      "HeadPR5_triangles": 52820,
+      "Dermis_matched_vertices": 100,
+      "Dermis_median_normal_dot": 1.0,
+      "HeadPR5_matched_vertices": 112,
+      "HeadPR5_median_normal_dot": 1.0,
+      "max_displacements_mm": {
+        "Blink": 8.095,
+        "Open": 17.095,
+        "Round": 7.238,
+        "Wide": 3.743,
+        "Smile": 7.341,
+        "Brow": 5.762
+      },
+      "reference_displacements_mm": {
+        "Blink": 14.612,
+        "Open": 40.974,
+        "Round": 9.076,
+        "Wide": 9.057,
+        "Smile": 19.296,
+        "Brow": 5.131
+      }
+    },
+    {
+      "file": "public/anatomy/mobile/student-m.glb",
+      "identical_meshes": [
+        "Shoes",
+        "Garment",
+        "Teeth",
+        "Tongue"
+      ],
+      "identical_joints": 243,
+      "identical_body_vertices": 4770,
+      "body_cutoff_m": 1.4377,
+      "NeckJoin_triangles": 1058,
+      "HeadPR5_triangles": 51868,
+      "Dermis_matched_vertices": 50,
+      "Dermis_median_normal_dot": 1.0,
+      "HeadPR5_matched_vertices": 112,
+      "HeadPR5_median_normal_dot": 1.0,
+      "max_displacements_mm": {
+        "Blink": 8.095,
+        "Open": 17.095,
+        "Round": 7.238,
+        "Wide": 3.743,
+        "Smile": 7.341,
+        "Brow": 5.762
+      },
+      "reference_displacements_mm": {
+        "Blink": 17.784,
+        "Open": 41.567,
+        "Round": 9.345,
+        "Wide": 9.273,
+        "Smile": 19.698,
+        "Brow": 5.58
+      }
+    },
+    {
+      "file": "public/anatomy/teacher-f.glb",
+      "identical_meshes": [
+        "Shoes",
+        "Garment",
+        "Teeth",
+        "Tongue"
+      ],
+      "identical_joints": 243,
+      "identical_body_vertices": 14232,
+      "body_cutoff_m": 1.3654,
+      "NeckJoin_triangles": 716,
+      "HeadPR5_triangles": 44448,
+      "Dermis_matched_vertices": 104,
+      "Dermis_median_normal_dot": 1.0,
+      "HeadPR5_matched_vertices": 44,
+      "HeadPR5_median_normal_dot": 1.0,
+      "max_displacements_mm": {
+        "Blink": 8.096,
+        "Open": 17.095,
+        "Round": 7.241,
+        "Wide": 3.743,
+        "Smile": 7.333,
+        "Brow": 5.798
+      },
+      "reference_displacements_mm": {
+        "Blink": 15.126,
+        "Open": 42.416,
+        "Round": 9.396,
+        "Wide": 9.376,
+        "Smile": 19.976,
+        "Brow": 5.311
+      }
+    },
+    {
+      "file": "public/anatomy/mobile/teacher-f.glb",
+      "identical_meshes": [
+        "Shoes",
+        "Garment",
+        "Teeth",
+        "Tongue"
+      ],
+      "identical_joints": 243,
+      "identical_body_vertices": 3802,
+      "body_cutoff_m": 1.3668,
+      "NeckJoin_triangles": 664,
+      "HeadPR5_triangles": 43520,
+      "Dermis_matched_vertices": 52,
+      "Dermis_median_normal_dot": 1.0,
+      "HeadPR5_matched_vertices": 44,
+      "HeadPR5_median_normal_dot": 1.0,
+      "max_displacements_mm": {
+        "Blink": 8.089,
+        "Open": 17.095,
+        "Round": 7.241,
+        "Wide": 3.742,
+        "Smile": 7.333,
+        "Brow": 5.798
+      },
+      "reference_displacements_mm": {
+        "Blink": 18.41,
+        "Open": 43.029,
+        "Round": 9.674,
+        "Wide": 9.6,
+        "Smile": 20.392,
+        "Brow": 5.776
+      }
+    },
+    {
+      "file": "public/anatomy/teacher-m.glb",
+      "identical_meshes": [
+        "Shoes",
+        "Garment",
+        "Teeth",
+        "Tongue"
+      ],
+      "identical_joints": 243,
+      "identical_body_vertices": 14232,
+      "body_cutoff_m": 1.4685,
+      "NeckJoin_triangles": 1189,
+      "HeadPR5_triangles": 40073,
+      "Dermis_matched_vertices": 100,
+      "Dermis_median_normal_dot": 1.0,
+      "HeadPR5_matched_vertices": 121,
+      "HeadPR5_median_normal_dot": 1.0,
+      "max_displacements_mm": {
+        "Blink": 8.096,
+        "Open": 17.691,
+        "Round": 7.241,
+        "Wide": 3.743,
+        "Smile": 7.329,
+        "Brow": 5.771
+      },
+      "reference_displacements_mm": {
+        "Blink": 14.969,
+        "Open": 41.975,
+        "Round": 9.298,
+        "Wide": 9.279,
+        "Smile": 19.768,
+        "Brow": 5.256
+      }
+    },
+    {
+      "file": "public/anatomy/mobile/teacher-m.glb",
+      "identical_meshes": [
+        "Shoes",
+        "Garment",
+        "Teeth",
+        "Tongue"
+      ],
+      "identical_joints": 243,
+      "identical_body_vertices": 3802,
+      "body_cutoff_m": 1.4704,
+      "NeckJoin_triangles": 1139,
+      "HeadPR5_triangles": 39322,
+      "Dermis_matched_vertices": 50,
+      "Dermis_median_normal_dot": 1.0,
+      "HeadPR5_matched_vertices": 121,
+      "HeadPR5_median_normal_dot": 1.0,
+      "max_displacements_mm": {
+        "Blink": 8.096,
+        "Open": 17.691,
+        "Round": 7.241,
+        "Wide": 3.743,
+        "Smile": 7.329,
+        "Brow": 5.771
+      },
+      "reference_displacements_mm": {
+        "Blink": 18.219,
+        "Open": 42.582,
+        "Round": 9.573,
+        "Wide": 9.5,
+        "Smile": 20.18,
+        "Brow": 5.716
+      }
+    }
+  ]
+}

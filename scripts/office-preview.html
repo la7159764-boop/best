@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>智晤圆桌 · 咨询室材质复测</title>
+<style>
+  body { margin:0 }
+  #stage { position:fixed; inset:0 }
+  #theme { position:fixed; top:16px; right:16px; z-index:5; padding:8px 16px;
+    border-radius:24px; background:#fff; color:#153b61; cursor:pointer }
+</style>
+<div id="stage"></div>
+<button id="theme" type="button">切换日夜</button>
+<script type="module">
+  import { createApp, h, watchEffect } from 'vue'
+  import Scene from '../src/components/RoundtableScene.vue'
+  import { stageState } from '../src/services/stageState.ts'
+  import { setTheme, isDarkTheme } from '../src/services/theme.ts'
+  import '../src/style.css'
+
+  const roles = ['stu-postgrad-intern', 'teacher-research', 'teacher-postgrad', 'teacher-career']
+    .map((id, i) => ({id, type:i ? 'teacher' : 'student', name:['学生','科研','升学','就业'][i],
+      expertise:'', knowledgeBoundary:''}))
+  const button = document.querySelector('#theme')
+  const params = new URLSearchParams(location.search)
+  setTheme(params.has('night') ? 'dark' : 'light')
+  button.hidden = params.has('clean')
+  button.onclick = () => setTheme(isDarkTheme.value ? 'light' : 'dark')
+  watchEffect(() => document.body.dataset.ready = String(stageState.ready))
+  createApp({ render: () => h(Scene, {
+    roles, sceneKey:'replay:office', cameraMode:'overview', labelsVisible:false,
+  }) }).mount('#stage')
+</script>
+</html>
