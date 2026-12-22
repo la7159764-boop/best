@@ -1,0 +1,122 @@
+[
+  {
+    "id": "stu-research-eng",
+    "name": "林同学",
+    "role_title": "大二 · 软件工程",
+    "category": "student"
+  },
+  {
+    "id": "stu-postgrad-intern",
+    "name": "周同学",
+    "role_title": "大三 · 计算机科学与技术",
+    "category": "student"
+  },
+  {
+    "id": "stu-cross-ai",
+    "name": "陈同学",
+    "role_title": "大二 · 信息管理与信息系统",
+    "category": "student"
+  },
+  {
+    "id": "stu-freshman-explore",
+    "name": "苏同学",
+    "role_title": "大一 · 人工智能",
+    "category": "student"
+  },
+  {
+    "id": "stu-job-sprint",
+    "name": "陆同学",
+    "role_title": "大三 · 数据科学与大数据技术",
+    "category": "student"
+  },
+  {
+    "id": "stu-paper-start",
+    "name": "许同学",
+    "role_title": "大二 · 自动化",
+    "category": "student"
+  },
+  {
+    "id": "T01_positioning",
+    "name": "林老师",
+    "role_title": "院校与专业定位导师",
+    "category": "teacher_roundtable"
+  },
+  {
+    "id": "T02_recommendation",
+    "name": "周老师",
+    "role_title": "保研推免导师",
+    "category": "teacher_roundtable"
+  },
+  {
+    "id": "T03_exam",
+    "name": "陈老师",
+    "role_title": "考研初试备考导师",
+    "category": "teacher_roundtable"
+  },
+  {
+    "id": "T04_cross",
+    "name": "王老师",
+    "role_title": "跨专业申请导师",
+    "category": "teacher_roundtable"
+  },
+  {
+    "id": "T05_research",
+    "name": "赵老师",
+    "role_title": "科研经历规划导师",
+    "category": "teacher_roundtable"
+  },
+  {
+    "id": "T06_interview",
+    "name": "孙老师",
+    "role_title": "复试与面试导师",
+    "category": "teacher_roundtable"
+  },
+  {
+    "id": "T07_advisor",
+    "name": "吴老师",
+    "role_title": "联系导师与推荐信导师",
+    "category": "teacher_roundtable"
+  },
+  {
+    "id": "T08_phd",
+    "name": "郑老师",
+    "role_title": "读博路径导师",
+    "category": "teacher_roundtable"
+  },
+  {
+    "id": "T09_career",
+    "name": "何老师",
+    "role_title": "就业与读研权衡导师",
+    "category": "teacher_roundtable"
+  },
+  {
+    "id": "T10_wellbeing",
+    "name": "许老师",
+    "role_title": "心态与时间管理导师",
+    "category": "teacher_roundtable"
+  },
+  {
+    "id": "teacher-research",
+    "name": "周教授 · 科研训练",
+    "role_title": "本地预设导师 · 科研入门",
+    "category": "teacher_local"
+  },
+  {
+    "id": "teacher-engineering",
+    "name": "陈老师 · 工程实践",
+    "role_title": "本地预设导师 · 工程实践",
+    "category": "teacher_local"
+  },
+  {
+    "id": "teacher-postgrad",
+    "name": "李老师 · 升学规划",
+    "role_title": "本地预设导师 · 升学保研",
+    "category": "teacher_local"
+  },
+  {
+    "id": "teacher-career",
+    "name": "王导师 · 实习求职",
+    "role_title": "本地预设导师 · 实习求职",
+    "category": "teacher_local"
+  }
+]

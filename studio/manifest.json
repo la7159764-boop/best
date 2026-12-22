@@ -1,0 +1,624 @@
+{
+  "aty-real/blend/stu-cross-ai.blend": {
+    "bytes": 11769690,
+    "sha256": "d2c754ef02525ed94537b4f3786bc9c41c1f682da3c89b941d2e91fd239949aa",
+    "meshes": 78,
+    "objects": 85,
+    "images": 3
+  },
+  "aty-real/blend/stu-freshman-explore.blend": {
+    "bytes": 10060552,
+    "sha256": "cd552d43248ab5fb39dc35d850a04fd6ca7228520e616f1d5eb1653aa858de0f",
+    "meshes": 69,
+    "objects": 76,
+    "images": 3
+  },
+  "aty-real/blend/stu-job-sprint.blend": {
+    "bytes": 10065694,
+    "sha256": "357b520123b9dee9c3d0695491062c85cbe9265b72921b7da63005b493239aae",
+    "meshes": 68,
+    "objects": 75,
+    "images": 3
+  },
+  "aty-real/blend/stu-paper-start.blend": {
+    "bytes": 10286039,
+    "sha256": "4e0116a2fbc9d5edaeeaac9facc21c1b06671630ebfe90a9fe27d643d56f3e11",
+    "meshes": 75,
+    "objects": 82,
+    "images": 3
+  },
+  "aty-real/blend/stu-postgrad-intern.blend": {
+    "bytes": 11262968,
+    "sha256": "4a59eafc073817ff78572ec6be2d9d80ee0eda5314284a4a92834f9818114fd9",
+    "meshes": 73,
+    "objects": 80,
+    "images": 3
+  },
+  "aty-real/blend/stu-research-eng.blend": {
+    "bytes": 10131685,
+    "sha256": "4b0b56b73911d7d51f5ff1f60e111a97628c9b9c054b8d67dd0257f6a9faf964",
+    "meshes": 75,
+    "objects": 82,
+    "images": 3
+  },
+  "aty-real/blend/T01_positioning.blend": {
+    "bytes": 11324907,
+    "sha256": "9488c10fec8c7db83f7e5d62eccdd0e5941a4d2aa7d007278352e77d0d54108c",
+    "meshes": 81,
+    "objects": 88,
+    "images": 3
+  },
+  "aty-real/blend/T02_recommendation.blend": {
+    "bytes": 10655042,
+    "sha256": "5b255c87dec584869fb69905bbe26b13e2358c48fc62623cda386f59c65e3933",
+    "meshes": 75,
+    "objects": 82,
+    "images": 3
+  },
+  "aty-real/blend/T03_exam.blend": {
+    "bytes": 10488963,
+    "sha256": "df855a4cc73f94a03c10b4dc1a1e87b8fefac49fc3fcac68f8e711c08e70ff34",
+    "meshes": 75,
+    "objects": 82,
+    "images": 3
+  },
+  "aty-real/blend/T04_cross.blend": {
+    "bytes": 11661624,
+    "sha256": "5ee96efa7d12c6e905379ccb57de69e355f2cdc1dd3bf6672d7c187bce71a3d7",
+    "meshes": 83,
+    "objects": 90,
+    "images": 3
+  },
+  "aty-real/blend/T05_research.blend": {
+    "bytes": 10757376,
+    "sha256": "9b4dd8448ecb7ef0472b0475f3d7c1a7db091740e331c050be122059e81d5266",
+    "meshes": 78,
+    "objects": 85,
+    "images": 3
+  },
+  "aty-real/blend/T06_interview.blend": {
+    "bytes": 11227130,
+    "sha256": "ded3834a2ba96714a745ff422b933719419a7b04b820d66073136f8d57b11cc0",
+    "meshes": 74,
+    "objects": 81,
+    "images": 3
+  },
+  "aty-real/blend/T07_advisor.blend": {
+    "bytes": 10397964,
+    "sha256": "7ba945f879a43a3d2db7db155dbabe3cffa2b8f284cf5e75a2d7366e97c3fb05",
+    "meshes": 75,
+    "objects": 82,
+    "images": 3
+  },
+  "aty-real/blend/T08_phd.blend": {
+    "bytes": 10670127,
+    "sha256": "1bff040c48cfb0ada3e2c22b55107e3161dd1113887bb96742139a81bd996579",
+    "meshes": 78,
+    "objects": 85,
+    "images": 3
+  },
+  "aty-real/blend/T09_career.blend": {
+    "bytes": 10163033,
+    "sha256": "7875b0b999f4d6e63a5c152c072d08494bd5b8ab70f7bb1184ec96cc083c27e2",
+    "meshes": 65,
+    "objects": 72,
+    "images": 3
+  },
+  "aty-real/blend/T10_wellbeing.blend": {
+    "bytes": 10608889,
+    "sha256": "6e2034ebc35c66fc3d12dbba01f822f8528481f7bff67b3549da97d474938c3c",
+    "meshes": 69,
+    "objects": 76,
+    "images": 3
+  },
+  "aty-real/blend/teacher-career.blend": {
+    "bytes": 9822789,
+    "sha256": "bff836374b551f24082949eeeb18048de96588e11627956c4a138d36be5bccae",
+    "meshes": 73,
+    "objects": 80,
+    "images": 3
+  },
+  "aty-real/blend/teacher-engineering.blend": {
+    "bytes": 10327040,
+    "sha256": "8766f85f899553a574aaddb0c89f97d1cbf47c7845cb443e0036bc4b47595020",
+    "meshes": 75,
+    "objects": 82,
+    "images": 3
+  },
+  "aty-real/blend/teacher-postgrad.blend": {
+    "bytes": 11435840,
+    "sha256": "be215aafcb85a4a3bc872462aaac0706a5c2b31710410ff012b7b94c04d93876",
+    "meshes": 81,
+    "objects": 88,
+    "images": 3
+  },
+  "aty-real/blend/teacher-research.blend": {
+    "bytes": 11053783,
+    "sha256": "f4daac82a0318b053dacfa4c9f4ac70514a1e922ca70af344478138efde2e3c2",
+    "meshes": 78,
+    "objects": 85,
+    "images": 3
+  },
+  "aty-real/glb/stu-cross-ai.glb": {
+    "bytes": 12525948,
+    "sha256": "96e3327fc195dc0f8ef72045761cac8e1f43a369d6e8cc4a281690102e53581f"
+  },
+  "aty-real/glb/stu-freshman-explore.glb": {
+    "bytes": 11046236,
+    "sha256": "482fae31c6b92f0ee2bb02203038bbc2836bf5a212e44bb41a941b5c8617ce18"
+  },
+  "aty-real/glb/stu-job-sprint.glb": {
+    "bytes": 11200444,
+    "sha256": "295c20910ec7c5a1b334d7ddcfeecf33f0439570a3df55441ed69d302145a8dd"
+  },
+  "aty-real/glb/stu-paper-start.glb": {
+    "bytes": 11334300,
+    "sha256": "a387d00b1d7bc9574ea65132469abbfd3eabb891188a933d43a385b080e8f384"
+  },
+  "aty-real/glb/stu-postgrad-intern.glb": {
+    "bytes": 12203740,
+    "sha256": "2a2c0b910919fca1d0b76d96b43c7de8860d8270c2b7ee5e36df9825dd58a162"
+  },
+  "aty-real/glb/stu-research-eng.glb": {
+    "bytes": 11263984,
+    "sha256": "3eced873ff58ce6e8ebe55e4fba62f27ede6d151fe2632fdf51b110fef624057"
+  },
+  "aty-real/glb/T01_positioning.glb": {
+    "bytes": 12440048,
+    "sha256": "a98012e9ff42e92ec047d5c74131850beaa891de1ec41e6b832998268528ae8f"
+  },
+  "aty-real/glb/T02_recommendation.glb": {
+    "bytes": 11724556,
+    "sha256": "c5cfa14286f7b18437d0a92812069fb9ec2d6081162bcb678f5897e8dbcd6229"
+  },
+  "aty-real/glb/T03_exam.glb": {
+    "bytes": 11595372,
+    "sha256": "f0c0e53229d7e5101386fefca6a69cb421849b09a5314598329867ca5b3e3762"
+  },
+  "aty-real/glb/T04_cross.glb": {
+    "bytes": 12744744,
+    "sha256": "8309afb34bc11d03c1d988d9aa9d976e28ff21af594ba1dc0e1e83ded8d8549e"
+  },
+  "aty-real/glb/T05_research.glb": {
+    "bytes": 11786884,
+    "sha256": "734d194fd3e88c4972d30c9fab955dcdf62196f89733f23a434e93d79bd7a02a"
+  },
+  "aty-real/glb/T06_interview.glb": {
+    "bytes": 12269296,
+    "sha256": "ed2529ba8036d8aa0ed0b7d9a0a49a29642715cd037ec087b24b857e6fc244de"
+  },
+  "aty-real/glb/T07_advisor.glb": {
+    "bytes": 11446316,
+    "sha256": "cb13c24bb2fd7ce90283252be5962e310b98de9c49c9b661234be96654c2aff6"
+  },
+  "aty-real/glb/T08_phd.glb": {
+    "bytes": 11752540,
+    "sha256": "f064bc1763a5cd91af1da118b651ad16a85039ef47fd55af16619f243600c38a"
+  },
+  "aty-real/glb/T09_career.glb": {
+    "bytes": 11236820,
+    "sha256": "def2f3313da73fc048f9a88fc51c1e3fc7fb12b57e45c5308218d76f66582c73"
+  },
+  "aty-real/glb/T10_wellbeing.glb": {
+    "bytes": 11465668,
+    "sha256": "8db09a10b5d5c686ece717a7feb309ed07c00ec3bccf577b690b36a3433b326f"
+  },
+  "aty-real/glb/teacher-career.glb": {
+    "bytes": 11072808,
+    "sha256": "7004037f598383abed3c01e2a756fadd7b7c726d63218e53152f2279bb990ba1"
+  },
+  "aty-real/glb/teacher-engineering.glb": {
+    "bytes": 11449056,
+    "sha256": "725a85e90fb0f48ea6af97da0f966a17863aa89cf2a10ab26ad4fa9bc9e33ec4"
+  },
+  "aty-real/glb/teacher-postgrad.glb": {
+    "bytes": 12544692,
+    "sha256": "c29330242c7afc2dbd92085a8caf7d2bf607eaecfe30d74ad932eb32c1963806"
+  },
+  "aty-real/glb/teacher-research.glb": {
+    "bytes": 12075196,
+    "sha256": "86eb2bfb995a1c075ef6c5c0942a478191a75da5a04a6d21277bd9b40fedd1d0"
+  },
+  "aty-real/preview.jpg": {
+    "bytes": 538360,
+    "sha256": "089cd81a902ccad6ee3049e4298a280fb20c8df9f3491a52043fc358d614bf46"
+  },
+  "aty-toon/blend/stu-cross-ai.blend": {
+    "bytes": 9071103,
+    "sha256": "74e2b0784aaad8c052238c00dc3fbe01a3ac2bc118448c66cecbc06700abe1f4",
+    "meshes": 13,
+    "objects": 14,
+    "images": 0
+  },
+  "aty-toon/blend/stu-freshman-explore.blend": {
+    "bytes": 7320396,
+    "sha256": "4cabc5c48bedee2ef26bc68f0bb03e9005f3c6814903e8edb6c699cf795fa1db",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/stu-job-sprint.blend": {
+    "bytes": 5590736,
+    "sha256": "60e8dd144797520c9467e788e8244785203f536aa9854bc74290bf8aac6dff87",
+    "meshes": 9,
+    "objects": 10,
+    "images": 0
+  },
+  "aty-toon/blend/stu-paper-start.blend": {
+    "bytes": 5835602,
+    "sha256": "8288b533b4811dd35ee9135d04275ee5251658e0cbbdf50c622e48fde5dd9781",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/stu-postgrad-intern.blend": {
+    "bytes": 7930236,
+    "sha256": "43329c902608c205de4ba2bdb1795ada3feb8988efefc52f3790927cc1eb73b3",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/stu-research-eng.blend": {
+    "bytes": 5689738,
+    "sha256": "2d0411156e8b74e1cddc50a5d9e956e7e2a5e8eb9eaf87605a8e36163007da1d",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/T01_positioning.blend": {
+    "bytes": 7811318,
+    "sha256": "2d5c7ef5dbd5c2523bb95a5b57626d8cb7cf90d7d0565762bd131cecb49f01dc",
+    "meshes": 13,
+    "objects": 14,
+    "images": 0
+  },
+  "aty-toon/blend/T02_recommendation.blend": {
+    "bytes": 5883492,
+    "sha256": "48b5944bf5688f28d7dae68588ad814523e7c215b289a6132c03577a3e044d4f",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/T03_exam.blend": {
+    "bytes": 6516984,
+    "sha256": "a2eae4060d5e57525be6215591fb1d32827c4595de62fe677fb3bb8992aa9ca9",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/T04_cross.blend": {
+    "bytes": 9280784,
+    "sha256": "4191f674bdf9ebd12d9b99706d0e8e1ed8070c1b4e0bd2e21af1237c819f59a3",
+    "meshes": 15,
+    "objects": 16,
+    "images": 0
+  },
+  "aty-toon/blend/T05_research.blend": {
+    "bytes": 6161766,
+    "sha256": "b3456806b82ce0687c0b7846cad9d8378990f4e78c1b16e0d9288bab197f4403",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/T06_interview.blend": {
+    "bytes": 8033426,
+    "sha256": "a6a782f7db8a1673d2e8fe4ffcdc3fef70d579751013cc47cacf4d3d2c90238e",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/T07_advisor.blend": {
+    "bytes": 6919296,
+    "sha256": "7f73a06bbed5219b523bc6fb640116b5f39e001442a9ee6854e3c3cfec734c83",
+    "meshes": 13,
+    "objects": 14,
+    "images": 0
+  },
+  "aty-toon/blend/T08_phd.blend": {
+    "bytes": 6194397,
+    "sha256": "be9c6741d6a5712eae2347938921742931359610a27594a2a0ad4dd548d721f2",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/T09_career.blend": {
+    "bytes": 6070117,
+    "sha256": "c0c6e5c980c245f9f5d3f982393d1bb677cda7eeb3f2b8b3c4651fdef419ca54",
+    "meshes": 9,
+    "objects": 10,
+    "images": 0
+  },
+  "aty-toon/blend/T10_wellbeing.blend": {
+    "bytes": 6636156,
+    "sha256": "1ca0ce16068d6f71119dba28636c76295332d82199b46f4fc51251c1158b157c",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/teacher-career.blend": {
+    "bytes": 6282911,
+    "sha256": "bc2ee1cb1ce0f696f8ea7a445533b66c4eece5e4d06dfb018edf84f217496270",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/teacher-engineering.blend": {
+    "bytes": 5936542,
+    "sha256": "9e80e2b61cac8fdb4ba6a1d054aae4e0b4032d4c651a7a7acec7fb9720f001cb",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/blend/teacher-postgrad.blend": {
+    "bytes": 8364408,
+    "sha256": "e1ff4eddf2913410ab1b633c69038e0c8f66f16585e804e8053e85c6944cdb07",
+    "meshes": 13,
+    "objects": 14,
+    "images": 0
+  },
+  "aty-toon/blend/teacher-research.blend": {
+    "bytes": 6146227,
+    "sha256": "2efd549eebb723c5d05dfad8adc03d80dcaecf860554fa1294e1878f4e63baf0",
+    "meshes": 11,
+    "objects": 12,
+    "images": 0
+  },
+  "aty-toon/glb/stu-cross-ai.glb": {
+    "bytes": 10147092,
+    "sha256": "ab2f73f95a7d1ad5f94bf7b6df129281002fd0d11f52e101346a5c9309387a02"
+  },
+  "aty-toon/glb/stu-freshman-explore.glb": {
+    "bytes": 8231664,
+    "sha256": "998e503061a3c5ba341866f04a975209be30ba5a847f8814d415827c2ef16783"
+  },
+  "aty-toon/glb/stu-job-sprint.glb": {
+    "bytes": 6172136,
+    "sha256": "ba932fa3d9e18aebda2fd166325301dbfc9912b042e35ffe60e2ddf8689f176b"
+  },
+  "aty-toon/glb/stu-paper-start.glb": {
+    "bytes": 6482996,
+    "sha256": "5165fc1e7d612541653c6bb36da35271e1675fce05d0947fffd282d1ef7c4ad5"
+  },
+  "aty-toon/glb/stu-postgrad-intern.glb": {
+    "bytes": 8814324,
+    "sha256": "665403d7f9f8ff2e57cd0d90a550c9df9473390bb5b464e04abe5833e5e67ddb"
+  },
+  "aty-toon/glb/stu-research-eng.glb": {
+    "bytes": 6359224,
+    "sha256": "6929cf4e57679a77efdb45f521121442562687966a91621711c29919c128c2ad"
+  },
+  "aty-toon/glb/T01_positioning.glb": {
+    "bytes": 8698188,
+    "sha256": "d964b47c4a0835d8e57a11c9bf960b69e5fe37663a6c8041ae22364a3f32d237"
+  },
+  "aty-toon/glb/T02_recommendation.glb": {
+    "bytes": 6539044,
+    "sha256": "8fc54d8429b14edf30cb0963fd2db68e3fc3f973576e8fcf25aa52e7b9f05080"
+  },
+  "aty-toon/glb/T03_exam.glb": {
+    "bytes": 7283732,
+    "sha256": "f1df5dd894bef8cf4b429ae6e8a0526ea9d3fec43678db65ed2d4a82b2298b92"
+  },
+  "aty-toon/glb/T04_cross.glb": {
+    "bytes": 10325808,
+    "sha256": "357c47331e2feff2522af26e26cc7929b510f4ccc3e1aaa794779a33226d814f"
+  },
+  "aty-toon/glb/T05_research.glb": {
+    "bytes": 6857064,
+    "sha256": "cfae53fe7d164eacc587b3cfe512b01c45695136ac57e36e890306969d8dcd15"
+  },
+  "aty-toon/glb/T06_interview.glb": {
+    "bytes": 8837524,
+    "sha256": "6683ddc240ddf32bb11f0227919371dc44fd3d37ff46c52ae2b9da5c939fce23"
+  },
+  "aty-toon/glb/T07_advisor.glb": {
+    "bytes": 7730308,
+    "sha256": "36b3881f26eb53a97783a479d82e7add7b6d6b82d818d9fb8e8af43a39c6d8bf"
+  },
+  "aty-toon/glb/T08_phd.glb": {
+    "bytes": 6855100,
+    "sha256": "83841518af04c7c63d4a29ff56805a6c8e89aa3a83e6d2ba121c1d449e973e99"
+  },
+  "aty-toon/glb/T09_career.glb": {
+    "bytes": 6660436,
+    "sha256": "15dace2e8add1d9f864d163b2b66c3c248d2266df62fc5ff9085919fa03e142d"
+  },
+  "aty-toon/glb/T10_wellbeing.glb": {
+    "bytes": 7396636,
+    "sha256": "e259574a22edbdf5d9fcaffdcfe6fbf54d957a302f0a64da9705dcfe1fd24439"
+  },
+  "aty-toon/glb/teacher-career.glb": {
+    "bytes": 7089012,
+    "sha256": "eabf54e45e054224cf7a38eacf30ccc5b9073856bd513cb318ea3b4a41f18dbf"
+  },
+  "aty-toon/glb/teacher-engineering.glb": {
+    "bytes": 6618304,
+    "sha256": "452d2c912e02b09cb85f12010d9771b30a0f5ddf93fd1518f5cac9a39bd73279"
+  },
+  "aty-toon/glb/teacher-postgrad.glb": {
+    "bytes": 9248228,
+    "sha256": "99fd11acab16601b7d433ae8f8bf1b24fa999d28272484a313677c09633bcb1f"
+  },
+  "aty-toon/glb/teacher-research.glb": {
+    "bytes": 6796944,
+    "sha256": "3f4463a47d46fdcc0acee4bca378399a6947fca5defa9d806ae82ecfb63ba261"
+  },
+  "aty-toon/preview.jpg": {
+    "bytes": 834104,
+    "sha256": "3ef58165827274f1398f3941a96958c15d050e89eff170b43ed618f97442de67"
+  },
+  "calibration/女性紧致薄肌素体 · 1.597m.blend": {
+    "bytes": 52012861,
+    "sha256": "b226c2e13b77c57327b32300aa76e9e106b2e9038f980316472d4e61d59d0b2a",
+    "meshes": 6,
+    "objects": 26,
+    "images": 1
+  },
+  "calibration/女性紧致薄肌素体 · 1.628m.blend": {
+    "bytes": 2072027,
+    "sha256": "848751581409036cfc4aaf160bad5afb9f29af8678f1b9b9a0bf0e7c396b2642",
+    "meshes": 2,
+    "objects": 13,
+    "images": 0
+  },
+  "calibration/男性薄肌素体 · 1.727m.blend": {
+    "bytes": 29290009,
+    "sha256": "51af2289032dde9c8bf980c5116e298186e2f3321ca2743fb4e2349531d5b918",
+    "meshes": 6,
+    "objects": 27,
+    "images": 1
+  },
+  "calibration/男性薄肌素体 · 1.755m.blend": {
+    "bytes": 2078584,
+    "sha256": "56fc1b71442d4dfc6d61b242e1bfa08b96b430203292411edc1351ee53844276",
+    "meshes": 2,
+    "objects": 13,
+    "images": 0
+  },
+  "portraits/stu-cross-ai.png": {
+    "bytes": 464299,
+    "sha256": "e13fc324f13fcf5bb218372007d02b81c7cffdd060014477d1c4a61e38984fd1"
+  },
+  "portraits/stu-freshman-explore.png": {
+    "bytes": 386450,
+    "sha256": "e0864d928726b53640bae0f97d3848fccf8c6fe2f7fb88b1c365e9883d9317b3"
+  },
+  "portraits/stu-job-sprint.png": {
+    "bytes": 247665,
+    "sha256": "72129f9426ca5e3b55cf997387e14d05ba4237659fcdac50125f7fb3ccd4aa88"
+  },
+  "portraits/stu-paper-start.png": {
+    "bytes": 334248,
+    "sha256": "8f3d6d0b844bbbeecedcf95b7565d88b5ff569f6ebd109547439d1fff5160f63"
+  },
+  "portraits/stu-postgrad-intern.png": {
+    "bytes": 370396,
+    "sha256": "eab3198e3d807b189da5a77ff548235ea529810cf71742f4df5e2114bf631f5a"
+  },
+  "portraits/stu-research-eng.png": {
+    "bytes": 288364,
+    "sha256": "9d042bec1880eeea2f8195521bc801008ce4941f2934d536f60c9ff2e92363e2"
+  },
+  "portraits/T01_positioning.png": {
+    "bytes": 368645,
+    "sha256": "281ef6421988ef42cfabcfcd198336b10d6638d98be8b1294a4c37ed47ec219d"
+  },
+  "portraits/T02_recommendation.png": {
+    "bytes": 315809,
+    "sha256": "bb34c148db35751d0f5f07ff033bf4ef55525696a92d386d5836c6fd98734b27"
+  },
+  "portraits/T03_exam.png": {
+    "bytes": 308957,
+    "sha256": "b62b3a4cdff4cf4e2cee8cadf7602ae0b8d200dec8d1b256043ef5636ebefa8b"
+  },
+  "portraits/T04_cross.png": {
+    "bytes": 405705,
+    "sha256": "fd934ad3ce11843f96a9960c7e141bf08cfbd831d0cf0adf755bf07619918cf9"
+  },
+  "portraits/T05_research.png": {
+    "bytes": 307941,
+    "sha256": "d2f8a1315bfaba5b0dab6921996bd26f500b1178da67391da8b2841e8f69cd66"
+  },
+  "portraits/T06_interview.png": {
+    "bytes": 373356,
+    "sha256": "8a72726ab18f96f19716e26412f72ead367f04183b11300d0dff18a30cc9c96b"
+  },
+  "portraits/T07_advisor.png": {
+    "bytes": 339113,
+    "sha256": "b25d4ac93b6bae610d6c929a110f6bc0ad8444ddb79e12ae97bac7a315ea7bb5"
+  },
+  "portraits/T08_phd.png": {
+    "bytes": 339980,
+    "sha256": "5b067fd44accd1e9d176ff31ca60eb95ef60d928e7741c91903c57a55aa13691"
+  },
+  "portraits/T09_career.png": {
+    "bytes": 290472,
+    "sha256": "e0f6e13391eb638d606c008cdde4c0b4e77b4e3127d3f7e7c6bda24bbca560ad"
+  },
+  "portraits/T10_wellbeing.png": {
+    "bytes": 384349,
+    "sha256": "9b65f6785b49775eff29d39f9e5df24c79e4590440d029128a0a2ae6834cb90b"
+  },
+  "portraits/teacher-career.png": {
+    "bytes": 275994,
+    "sha256": "bd93fa3d8583e8b0d4c082afee3ba7aeeb7d305357964fbbfce5578b6cddc840"
+  },
+  "portraits/teacher-engineering.png": {
+    "bytes": 289377,
+    "sha256": "007c018862cf6b90af5e7b185fa8aa8873e18fcd354123c503b480ef74298233"
+  },
+  "portraits/teacher-postgrad.png": {
+    "bytes": 369852,
+    "sha256": "3f167b2278f2bbf74e587f6853699f9ba1b0d736c3b48339a689811f30658228"
+  },
+  "portraits/teacher-research.png": {
+    "bytes": 368703,
+    "sha256": "e8370c56a99ed87edce6d18fa93a57347bbf21ad6bb5f28b6e0950730831343b"
+  },
+  "previews/周同学.jpg": {
+    "bytes": 1061744,
+    "sha256": "c5ff07b9b2603ad77007359b52915eb1cac4267ea133054bd43205e41334c183"
+  },
+  "previews/林同学.jpg": {
+    "bytes": 922832,
+    "sha256": "152d3ab91edce8a3a69478ff477c7c2f21d2a43ac54fa35355a141d9d9f9462f"
+  },
+  "previews/苏同学.jpg": {
+    "bytes": 1010932,
+    "sha256": "bf6b41285f64b2020aff01461db80e542ee985e5727438be2796e6ae3f7ac7a6"
+  },
+  "previews/许同学.jpg": {
+    "bytes": 1126690,
+    "sha256": "8afcd8655e0f5a741b58ebe54633b89054d02c66b058f47d3bfb224c7a4f2fdf"
+  },
+  "previews/陆同学.jpg": {
+    "bytes": 854594,
+    "sha256": "6a93495e0a32cb04de8f5ba9df9bbe433e6e6e5a78008225c6057aabde704788"
+  },
+  "previews/陈同学.jpg": {
+    "bytes": 1185762,
+    "sha256": "78c847ef729c2992319d5f0c6ee34085c00219b2ffc65b188ce06b30c8b9cebc"
+  },
+  "refined/周同学 · 发丝与材质精修.blend": {
+    "bytes": 58924249,
+    "sha256": "8b6fa297281edcecaa2efd13822cd5444805a96c175c10db88b7a909f5174ff7",
+    "meshes": 154,
+    "objects": 215,
+    "images": 1
+  },
+  "refined/林同学 · 发丝与材质精修.blend": {
+    "bytes": 24937904,
+    "sha256": "b578370efb9c3a4f9e54626b1ee1a08b6d15f441d0fbd3393bd8258b1a5398e5",
+    "meshes": 155,
+    "objects": 225,
+    "images": 1
+  },
+  "refined/苏同学 · 发丝与材质精修.blend": {
+    "bytes": 58988883,
+    "sha256": "84fa58ab5461197839951e62e35a6045924d6a55075e6a0b34377d8efe9d5dbc",
+    "meshes": 156,
+    "objects": 225,
+    "images": 1
+  },
+  "refined/许同学 · 发丝与材质精修.blend": {
+    "bytes": 25078101,
+    "sha256": "6c59f72e729bafc0adee4f0c8b0589503f3bd8505a731fb83425b824c92c5253",
+    "meshes": 144,
+    "objects": 202,
+    "images": 1
+  },
+  "refined/陆同学 · 发丝与材质精修.blend": {
+    "bytes": 24669182,
+    "sha256": "f90fc2b2d81f324a5519850727712c9e5d273c29be3dbee436bfb5b8083d55d2",
+    "meshes": 117,
+    "objects": 183,
+    "images": 1
+  },
+  "refined/陈同学 · 发丝与材质精修.blend": {
+    "bytes": 60552526,
+    "sha256": "12f0354ef6155f53c668d4a7662cd9362c4c624ce434973f269aeed1d944a116",
+    "meshes": 218,
+    "objects": 345,
+    "images": 1
+  }
+}
