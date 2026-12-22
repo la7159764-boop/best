@@ -344,6 +344,20 @@ def test_legacy_parity_and_missing_module_graceful_fallback(tmp_path, monkeypatc
         assert set(orch["plugins"]) == {"supervisor", "selector", "parallel_fanout", "swarm"}
         assert all(isinstance(p, str) for p in orch["plugins"])
 
+        # Explicit HTTP GET /api/v1/server/orchestrator coverage
+        orch_get = client.get("/api/v1/server/orchestrator")
+        assert orch_get.status_code == 200
+        orch_status = orch_get.json()
+        assert orch_status["available"] is True
+        assert orch_status["enabled"] is False
+        assert orch_status["topology"] == "legacy"
+        assert orch_status["configuredTopology"] == "supervisor"
+        assert set(orch_status["plugins"]) == {"supervisor", "selector", "parallel_fanout", "swarm"}
+        assert set(orch_status["available_topologies"]) == {"supervisor", "selector", "parallel_fanout", "swarm"}
+        assert isinstance(orch_status["pluginDetails"], list) and len(orch_status["pluginDetails"]) == 4
+        assert "agent_orchestrator" in orch_status["engine"]
+        assert orch_status["checkpointBackend"] in {"sqlite_wal", "memory"}
+
         tok = client.post("/api/v1/access-sessions").json()["accessToken"]
         headers = {"Authorization": f"Bearer {tok}"}
         created = client.post(
@@ -380,6 +394,13 @@ def test_legacy_parity_and_missing_module_graceful_fallback(tmp_path, monkeypatc
         assert info["orchestrator"]["enabled"] is False
         assert info["orchestrator"]["topology"] == "legacy"
         assert info["orchestrator"]["plugins"] == []
+
+        orch_missing = client.get("/api/v1/server/orchestrator")
+        assert orch_missing.status_code == 200
+        assert orch_missing.json()["available"] is False
+        assert orch_missing.json()["enabled"] is False
+        assert orch_missing.json()["topology"] == "legacy"
+        assert orch_missing.json()["plugins"] == []
 
         # Attempting to enable via runtime endpoint returns clean 503 instead of crashing.
         err_resp = client.post("/api/v1/server/orchestrator", json={"enabled": True, "topology": "supervisor"})
@@ -465,6 +486,14 @@ def test_all_four_topologies_drive_real_roundtable_over_local_qwen4(tmp_path, mo
                 info = client.get("/api/v1/server/info?probe=false").json()
                 assert info["orchestrator"]["enabled"] is True
                 assert info["orchestrator"]["topology"] == topo
+
+                orch_get = client.get("/api/v1/server/orchestrator")
+                assert orch_get.status_code == 200
+                orch_body = orch_get.json()
+                assert orch_body["available"] is True
+                assert orch_body["enabled"] is True
+                assert orch_body["topology"] == topo
+                assert set(orch_body["plugins"]) == {"supervisor", "selector", "parallel_fanout", "swarm"}
 
                 created = client.post(
                     "/api/v1/sessions",

@@ -1171,6 +1171,8 @@ class RoundtableOrchestratorBridge:
                     None,
                     round_num=cur_r,
                     is_supplement=False,
+                    rule_fallback=bool(reply.get("rule_fallback")),
+                    generation_source=reply.get("generation_source"),
                 )
 
             with run_lock:
@@ -1633,6 +1635,8 @@ class RoundtableOrchestratorBridge:
                             None,
                             round_num=cur_r,
                             is_supplement=False,
+                            rule_fallback=bool(item["reply"].get("rule_fallback")),
+                            generation_source=item["reply"].get("generation_source"),
                         )
                         committed_roles.append(role["id"])
                     has_sup_now = bool(getattr(record, "pending_supplements", None))

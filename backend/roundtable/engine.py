@@ -1097,6 +1097,7 @@ class RoundtableEngine:
             )
 
         rule_fallback = False
+        generation_source = "llm_repaired" if retries > 0 else "llm"
         if profile and not audit["passed"]:
             text = council.backup(p.id, profile, sub_round)
             vec = self.embedder.encode([text])[0]
@@ -1105,6 +1106,7 @@ class RoundtableEngine:
             conf = 0.0
             audit["role_flip"] = False
             rule_fallback = True
+            generation_source = "deterministic_fallback"
             audit_actions.append("Supervisor 专长兜底")
         elif len(text) < 15:
             angle = _first_sentence(p.angle or p.expertise, 26)
@@ -1113,6 +1115,8 @@ class RoundtableEngine:
             audit["focus"] = round(cos(vec, active_vec), 3)
             audit["fact_score"] = 1.0
             audit["role_flip"] = False
+            rule_fallback = True
+            generation_source = "deterministic_fallback"
             audit_actions.append("Supervisor 专长兜底")
         if removed:
             audit_actions.append(f"去重{removed}句")
@@ -1122,6 +1126,7 @@ class RoundtableEngine:
         return {
             "persona_id": p.id, "name": p.name, "avatar": p.avatar, "title": p.title,
             "rule_fallback": rule_fallback,
+            "generation_source": generation_source,
             "round": sub_round, "text": text,
             "confidence": round(conf, 3), "focus": audit["focus"],
             "fact_score": audit["fact_score"], "weight": weight,

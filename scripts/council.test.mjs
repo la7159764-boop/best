@@ -16,6 +16,8 @@ const { availability, effectiveWeeklyHours, revisedProfile } = await vite.ssrLoa
 const { replayCases, getReplayExport, jumpReplayToFrame } = await vite.ssrLoadModule('/src/services/replay.ts')
 const { evidenceLabel, excerptLabel } = await vite.ssrLoadModule('/src/services/evidenceLabels.ts')
 const { readSnapshot } = await vite.ssrLoadModule('/src/domain/validateInterview.ts')
+const { configSchema } = await vite.ssrLoadModule('/src/domain/interview.ts')
+const { clampWeeklyHours, MAX_WEEKLY_HOURS } = await vite.ssrLoadModule('/src/services/live.ts')
 const { buildInterviewMarkdown } = await vite.ssrLoadModule('/src/services/exportInterview.ts')
 
 const ids = ['stu-default', 'teacher-research', 'teacher-engineering', 'teacher-postgrad', 'teacher-career']
@@ -304,4 +306,37 @@ test('删除项目级联清理项目条目、本地模拟及关联反馈，且�
   const builtinId = replayCases[0].snapshots[0].id
   assert.equal(p.deleteProject('replay', builtinId), false)
   assert.ok(p.findProject('replay', builtinId))
+})
+
+test('weeklyHours 边界在前后端契约与推荐限幅统一为 [0, 40]，本地回合诚实标注 local_rule', () => {
+  assert.equal(MAX_WEEKLY_HOURS, 40)
+  assert.equal(clampWeeklyHours(40), 40)
+  assert.equal(clampWeeklyHours(41), 40)
+  assert.equal(clampWeeklyHours(80), 40)
+  assert.equal(clampWeeklyHours(0), 8)
+  assert.equal(clampWeeklyHours(-5), 8)
+
+  const ok = configSchema.safeParse({
+    major: '软件工程',
+    grade: 2,
+    goal: '边界校验',
+    weeklyHours: 40,
+    maxTurns: 4,
+  })
+  assert.equal(ok.success, true)
+  for (const badHours of [0, -1, 41, 80]) {
+    const res = configSchema.safeParse({
+      major: '软件工程',
+      grade: 2,
+      goal: '边界校验',
+      weeklyHours: badHours,
+      maxTurns: 4,
+    })
+    assert.equal(res.success, false, `weeklyHours=${badHours} 应被拒绝`)
+  }
+
+  const sim = make()
+  const teacherTurns = teachers(sim)
+  assert.ok(teacherTurns.length > 0)
+  assert.ok(teacherTurns.every((t) => t.ruleFallback === true && t.generationSource === 'local_rule'))
 })

@@ -56,7 +56,7 @@ export const reportSummarySchema = z.object({
 })
 
 export const effectiveConstraintsSchema = z.object({
-  weeklyHours: z.number().nonnegative().optional(),
+  weeklyHours: z.number().nonnegative().max(40).optional(),
   goal: text.optional(),
   excludedResources: texts.optional(),
   extraConstraints: texts.optional(),
@@ -65,7 +65,7 @@ export const effectiveConstraintsSchema = z.object({
 
 export const configSchema = z.object({
   major: text.trim().min(1), grade: version, goal: text.trim().min(1),
-  weeklyHours: z.number().positive(), maxTurns: version,
+  weeklyHours: z.number().positive().max(40), maxTurns: version,
   courses: texts.optional(), background: text.optional(), constraints: texts.optional(),
   depth: discussionDepthSchema.optional(),
   adaptiveConvergence: z.boolean().optional(),
@@ -100,6 +100,8 @@ const turnSchema = z.object({
   highlights: texts.optional(),
   highlightSpans: z.array(highlightSpanSchema).optional(),
   thinkingSummary: text.optional(),
+  ruleFallback: z.boolean().optional(),
+  generationSource: text.optional(),
   replyToRoleId: text.nullable().optional(),
   replyToTurnId: text.nullable().optional(),
   interactionEdge: interactionEdgeSchema.nullable().optional(),
@@ -172,6 +174,7 @@ export const exportSchema = z.object({
 })
 
 export type DiscussionDepth = 'brief' | 'standard' | 'deep'
+export type GenerationSource = 'llm' | 'llm_repaired' | 'deterministic_fallback' | 'local_rule' | (string & {})
 export type HighlightSpan = z.infer<typeof highlightSpanSchema>
 export type TurnEmotion = z.infer<typeof turnEmotionSchema>
 export type DocumentEvidence = z.infer<typeof documentEvidenceSchema>

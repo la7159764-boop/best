@@ -175,6 +175,9 @@ export function useLiveInterview(id: Ref<string | undefined>) {
       failures = 0
       return Boolean(next.paused)
     } catch (error) {
+      if (error instanceof LiveError && error.status === 409 && latestLiveSnapshot.value?.id === current.id) {
+        registerLiveProject(latestLiveSnapshot.value)
+      }
       if (!disposed && ticket === generation) warning.value = liveMessage(error)
       return false
     } finally {
@@ -220,6 +223,7 @@ export function useLiveInterview(id: Ref<string | undefined>) {
     clearTimer()
     resuming.value = true
     const ticket = generation
+    let conflictNotified = false
     try {
       const next = await resumeLive(current.id, current.version)
       if (disposed || ticket !== generation) return
@@ -228,11 +232,21 @@ export function useLiveInterview(id: Ref<string | undefined>) {
       failures = 0
       void syncEvidenceForSnapshot(current.id)
     } catch (error) {
+      if (error instanceof LiveError && error.status === 409) {
+        conflictNotified = true
+        if (latestLiveSnapshot.value?.id === current.id) {
+          registerLiveProject(latestLiveSnapshot.value)
+        }
+      }
       if (!disposed && ticket === generation) warning.value = liveMessage(error)
     } finally {
       resuming.value = false
       if (canRead() && snapshot.value && ['queued', 'running'].includes(snapshot.value.status) && !snapshot.value.paused) {
-        refresh()
+        if (conflictNotified) {
+          timer = window.setTimeout(poll, 3500)
+        } else {
+          refresh()
+        }
       }
     }
   }

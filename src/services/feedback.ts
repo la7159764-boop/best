@@ -395,6 +395,7 @@ export function buildFeedbackReportJson(sessionKeyOrOptions?: string | FeedbackE
     deidentified: Boolean(deidentify),
     consentNote: '本文件由使用者在本机主动导出，仅用于经同意的课程试用复核，不自动上传或用于模型训练。',
     exportedAt: new Date().toISOString(),
+    dimensionLabels: Object.fromEntries(FEEDBACK_DIMENSIONS.map((d) => [d.key, d.label])),
     summary: getFeedbackSummaryStats(items),
     entries,
   }

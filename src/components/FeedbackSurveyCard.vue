@@ -37,14 +37,6 @@ const emit = defineEmits<{
   deleted: [sessionKey: string]
 }>()
 
-const SHORT_LABELS: Record<keyof FeedbackRatings, string> = {
-  personaAccuracy: '画像还原',
-  matchQuality: '推荐匹配',
-  contentDepth: '内容深度',
-  roleDistinctness: '角色区分',
-  evidenceTrust: '依据可信',
-}
-
 const ratings = reactive<FeedbackRatings>(createEmptyRatings())
 
 const hoverRatings = reactive<Partial<Record<keyof FeedbackRatings, number>>>({})
@@ -242,7 +234,7 @@ function handleDeleteSession() {
       <ul class="feedback-meter-list">
         <li v-for="dim in FEEDBACK_DIMENSIONS" :key="dim.key" class="feedback-meter-row">
           <div class="feedback-meter-head">
-            <span>{{ SHORT_LABELS[dim.key] }}</span>
+            <span>{{ dim.label }}</span>
             <strong>{{ savedRecord.ratings[dim.key] }}.0</strong>
           </div>
           <div class="feedback-meter-track" role="progressbar" :aria-valuenow="savedRecord.ratings[dim.key]" aria-valuemin="1" aria-valuemax="5">
@@ -305,11 +297,11 @@ function handleDeleteSession() {
     <form v-else class="feedback-form" @submit.prevent="handleSubmit">
       <div class="feedback-dimensions-grid">
         <div v-for="dim in FEEDBACK_DIMENSIONS" :key="dim.key" class="feedback-dim-row">
-          <span class="feedback-dim-label">{{ SHORT_LABELS[dim.key] }}</span>
+          <span class="feedback-dim-label">{{ dim.label }}</span>
           <div
             class="feedback-stars"
             role="radiogroup"
-            :aria-label="SHORT_LABELS[dim.key]"
+            :aria-label="dim.label"
             @mouseleave="hoverRatings[dim.key] = undefined"
           >
             <button
@@ -320,7 +312,7 @@ function handleDeleteSession() {
               class="feedback-star-btn"
               :class="{ 'is-filled': score <= displayedScore(dim.key) }"
               :aria-checked="ratings[dim.key] === score"
-              :aria-label="`${SHORT_LABELS[dim.key]} ${score} 分`"
+              :aria-label="`${dim.label} ${score} 分`"
               @mouseenter="hoverRatings[dim.key] = score"
               @focus="hoverRatings[dim.key] = score"
               @blur="hoverRatings[dim.key] = undefined"

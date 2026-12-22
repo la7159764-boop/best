@@ -33,7 +33,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .models.openai_compat import OpenAICompatProvider
@@ -62,6 +62,8 @@ from roundtable.engine import (  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
+MAX_WEEKLY_HOURS = 40
+
 
 class InterviewConfigModel(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
@@ -69,7 +71,7 @@ class InterviewConfigModel(BaseModel):
     major: str = Field(min_length=1, max_length=40)
     grade: int = Field(ge=1, le=5)
     goal: str = Field(min_length=1, max_length=200)
-    weeklyHours: float = Field(gt=0, le=40)
+    weeklyHours: float = Field(gt=0, le=MAX_WEEKLY_HOURS)
     maxTurns: int = Field(ge=2, le=8)
     courses: list[str] | None = None
     background: str | None = None
@@ -116,7 +118,7 @@ class RecommendationProfile(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     major: str = Field(default="", max_length=80)
     grade: int | str = 2
-    weeklyHours: float = Field(default=8, gt=0, le=80)
+    weeklyHours: float = Field(default=8, gt=0, le=MAX_WEEKLY_HOURS)
     goal: str = Field(default="", max_length=1500)
     background: str = Field(default="", max_length=3000)
     text: str = Field(default="", max_length=3000)
@@ -162,11 +164,24 @@ class ProfileUpdateModel(BaseModel):
     courses: list[str] | None = None
     background: str | None = Field(default=None, max_length=1000)
     constraints: list[str] | None = None
-    weeklyHours: float | None = Field(default=None, gt=0, le=80)
+    weeklyHours: float | None = Field(default=None, gt=0, le=MAX_WEEKLY_HOURS)
     preferredRoleIds: list[str] | None = None
     layeredPersona: dict[str, Any] | None = None
     memoryNote: str | None = Field(default=None, max_length=300)
     customPersonas: list[dict[str, Any]] | None = None
+
+    @model_validator(mode="after")
+    def _validate_nested_weekly_hours(self) -> "ProfileUpdateModel":
+        if isinstance(self.profile, dict) and "weekly_hours" in self.profile:
+            raw = self.profile["weekly_hours"]
+            if raw is not None and not (isinstance(raw, str) and not raw.strip()):
+                try:
+                    val = float(raw)
+                except (TypeError, ValueError) as exc:
+                    raise ValueError("weekly_hours must be a valid number") from exc
+                if not (0 < val <= MAX_WEEKLY_HOURS):
+                    raise ValueError(f"weekly_hours must be > 0 and <= {MAX_WEEKLY_HOURS}")
+        return self
 
 
 class ProjectUpsertModel(BaseModel):
@@ -510,9 +525,9 @@ class RoundtableAdapter:
                 fallback_cfg["weeklyHours"] = 0
             fallback_cfg["constraints"] = list(dict.fromkeys(fb_rules))
             corrected = council.backup(persona.id, fallback_cfg)
-            updated = {**reply, "text": corrected, "rule_fallback": True}
+            updated = {**reply, "text": corrected, "rule_fallback": True, "generation_source": "deterministic_fallback"}
         else:
-            updated = {**reply, "text": corrected}
+            updated = {**reply, "text": corrected, "rule_fallback": False, "generation_source": "llm_repaired"}
         updated["_vec"] = self.engine.embedder.encode([corrected])[0]
         return updated, []
 
@@ -1443,6 +1458,8 @@ class InterviewService:
         *,
         round_num: int | None = None,
         is_supplement: bool = False,
+        rule_fallback: bool | None = None,
+        generation_source: str | None = None,
     ) -> None:
         seq = len(record.turns) + 1
         turn_id = f"turn-{seq}"
@@ -1451,6 +1468,9 @@ class InterviewService:
             raise PauseAtBoundary
         session = self._session(record)
         student_id = record.roles[0]["id"]
+        is_teacher = role["id"] != student_id
+        effective_rule_fallback = bool(rule_fallback) if rule_fallback is not None else False
+        effective_generation_source = generation_source
         active = council.active_config(record.config, record.turns, student_id)
         if is_supplement and role["id"] == student_id:
             updated = council.update(active, text)
@@ -1466,7 +1486,7 @@ class InterviewService:
                         "evidenceIds": [],
                     })
             active = updated
-        if role["id"] != student_id:
+        if is_teacher:
             revised = council.shared_budget(active, record.turns, student_id, role["id"], text)
             if revised:
                 self._prune_unreferenced(record, decision)
@@ -1475,11 +1495,19 @@ class InterviewService:
                     "evidenceIds": [],
                     "reason": decision["reason"] + "；合计超过可用时间，已改用规则建议",
                 }
+                effective_rule_fallback = True
+                effective_generation_source = "deterministic_fallback"
                 for entry in reversed(getattr(session, "log", [])):
                     if entry.get("persona_id") == role["id"] and entry.get("text") == text:
-                        entry.update(text=revised, rule_fallback=True)
+                        entry.update(
+                            text=revised,
+                            rule_fallback=True,
+                            generation_source="deterministic_fallback",
+                        )
                         break
                 text = revised
+            if not effective_generation_source:
+                effective_generation_source = "deterministic_fallback" if effective_rule_fallback else "llm"
         if hasattr(session, "current_profile"):
             session.current_profile = active
         open_questions = list(dict.fromkeys(session.board.get("open", [])))[:3]
@@ -1504,9 +1532,19 @@ class InterviewService:
         if role["type"] == "teacher" and record.next_role_id == role["id"] and not record.pending_supplements:
             record.next_role_id = None
             decision = {**decision, "reason": "学生指定导师。" + decision["reason"]}
+        provenance_fields: dict[str, Any] = {}
+        if is_teacher:
+            provenance_fields["ruleFallback"] = effective_rule_fallback
+            provenance_fields["generationSource"] = effective_generation_source
+        else:
+            if rule_fallback is not None:
+                provenance_fields["ruleFallback"] = bool(rule_fallback)
+            if effective_generation_source:
+                provenance_fields["generationSource"] = effective_generation_source
         turn = {
             **quality.highlights(text),
             **({"thinkingSummary": decision["reason"]} if record.config.get("enableThinking") else {}),
+            **provenance_fields,
             "id": turn_id,
             "seq": seq,
             "roleId": role["id"],
@@ -1710,6 +1748,8 @@ class InterviewService:
                     reply["text"],
                     {"action": "supplement", "reason": "发言评估通过：" + why, "evidenceIds": ids},
                     role["expertise"],
+                    rule_fallback=bool(reply.get("rule_fallback")),
+                    generation_source=reply.get("generation_source"),
                 )
                 if record.pending_supplements:
                     break
@@ -1908,6 +1948,8 @@ class InterviewService:
                             None,
                             round_num=cur_round,
                             is_supplement=False,
+                            rule_fallback=bool(reply.get("rule_fallback")),
+                            generation_source=reply.get("generation_source"),
                         )
                         if record.pending_supplements:
                             interrupted_by_supplement = True

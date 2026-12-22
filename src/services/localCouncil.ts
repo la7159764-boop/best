@@ -635,6 +635,8 @@ export function buildLocalSimulation(
         },
         emotion: { level: ctx.distressed ? 'negative' : 'neutral', label: ctx.distressed ? '缓和' : '专注' },
         thinkingSummary: (supplement && changedText ? changedText + '。' : '') + reason + '，核验' + perspectives[key].label,
+        ruleFallback: true,
+        generationSource: 'local_rule',
       })
     })
     if (current && supplement) frame = snapshots.length - 1

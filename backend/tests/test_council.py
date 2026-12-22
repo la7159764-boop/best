@@ -490,6 +490,120 @@ def test_review_followup_enforces_explicit_task_duration_when_requested(monkeypa
     updated, evidence = adapter._review_followup(persona, msg, vague_reply, [], profile=profile)
     assert evidence == []
     assert updated.get("rule_fallback") is True
+    assert updated.get("generation_source") == "deterministic_fallback"
     assert 0 < council.task_minutes(updated["text"]) <= 120.001
     assert "工作日" in updated["text"]
     assert not council.issues(updated["text"], profile)
+
+
+def test_api_turn_payload_exposes_rule_fallback_and_generation_source(tmp_path):
+    """Serialized API turn JSON must honestly expose ruleFallback and generationSource end-to-end."""
+
+    class ProvenanceAdapter(FakeAdapter):
+        def speak(self, session, persona_id, message, speaker_idx=0):
+            reply, evidence = super().speak(session, persona_id, message, speaker_idx)
+            if "学生最新约束" in message:
+                reply["text"] = council.backup(persona_id, {"weeklyHours": 2, "constraints": ["仅工作日"]})
+                reply["rule_fallback"] = True
+                reply["generation_source"] = "deterministic_fallback"
+                return reply, []
+            reply["text"] = "本周安排两个工作日晚上各 45 分钟复现基准实验，并提交通过日志核验。"
+            reply["rule_fallback"] = False
+            reply["generation_source"] = "llm"
+            return reply, evidence
+
+    service = InterviewService(ProvenanceAdapter(), server_db_path=tmp_path / "provenance.sqlite3")
+    with TestClient(create_app(service)) as client:
+        headers = token(client)
+        body = request_body(turns=2)
+        body["orchestratorEnabled"] = False
+        created = client.post(
+            "/api/v1/sessions",
+            json=body,
+            headers={**headers, "Idempotency-Key": "prov-direct-and-fallback"},
+        )
+        assert created.status_code == 202
+        sid = created.json()["id"]
+        done = wait_for(client, sid, headers)
+        teacher_turns = [t for t in done["turns"] if t["roleId"] != "stu-default"]
+        assert teacher_turns
+        assert all(t["ruleFallback"] is False for t in teacher_turns)
+        assert all(t["generationSource"] == "llm" for t in teacher_turns)
+
+        # Post-closure followup triggers deterministic fallback -> must serialize ruleFallback=True
+        fu = client.post(
+            f"/api/v1/sessions/{sid}/followup",
+            json={
+                "message": "现在每周只剩两小时，周末必须值班，请重新安排。",
+                "nextRoleId": "T09_career",
+                "expectedVersion": done["version"],
+            },
+            headers=headers,
+        )
+        assert fu.status_code == 202
+        after = wait_for(client, sid, headers)
+        last_turn = after["turns"][-1]
+        assert last_turn["roleId"] == "T09_career"
+        assert last_turn["ruleFallback"] is True
+        assert last_turn["generationSource"] == "deterministic_fallback"
+
+        exported = client.get(f"/api/v1/sessions/{sid}/export", headers=headers).json()
+        assert exported["turns"][-1]["ruleFallback"] is True
+        assert exported["turns"][-1]["generationSource"] == "deterministic_fallback"
+
+
+def test_weekly_hours_boundary_unified_at_40_across_all_endpoints(tmp_path):
+    """Recommendation, profile update, persona match, and session creation all enforce weeklyHours <= 40."""
+    service = InterviewService(FakeAdapter(), server_db_path=tmp_path / "hours_bounds.sqlite3")
+    with TestClient(create_app(service)) as client:
+        reg = client.post("/api/v1/users/register", json={"username": "hours_guard", "password": "pw-hours-123"})
+        assert reg.status_code == 201
+        headers = {"Authorization": f"Bearer {reg.json()['accessToken']}"}
+
+        for bad_hours in (41, 80):
+            rec_payload = {"major": "软件工程", "grade": 2, "weeklyHours": bad_hours, "goal": "科研与工程取舍"}
+            assert client.post("/api/v1/recommendations/teachers", json=rec_payload).status_code == 422
+            assert client.post("/api/v1/recommendations/questions", json=rec_payload).status_code == 422
+            assert client.post("/api/v1/personas/match", json=rec_payload).status_code == 422
+
+            assert client.put(
+                "/api/v1/users/me/profile",
+                headers=headers,
+                json={"weeklyHours": bad_hours},
+            ).status_code == 422
+            assert client.put(
+                "/api/v1/users/me/profile",
+                headers=headers,
+                json={"profile": {"weekly_hours": bad_hours}},
+            ).status_code == 422
+
+            sess_body = request_body(turns=2)
+            sess_body["config"]["weeklyHours"] = bad_hours
+            assert client.post(
+                "/api/v1/sessions",
+                json=sess_body,
+                headers={**headers, "Idempotency-Key": f"bad-hours-{bad_hours}"},
+            ).status_code == 422
+
+        # Exact upper bound 40 is accepted consistently everywhere
+        ok_rec = {"major": "软件工程", "grade": 2, "weeklyHours": 40, "goal": "科研与工程取舍"}
+        assert client.post("/api/v1/recommendations/teachers", json=ok_rec).status_code == 200
+        assert client.post("/api/v1/recommendations/questions", json=ok_rec).status_code == 200
+        assert client.post("/api/v1/personas/match", json=ok_rec).status_code == 200
+        prof_ok = client.put(
+            "/api/v1/users/me/profile",
+            headers=headers,
+            json={"weeklyHours": 40, "profile": {"weekly_hours": 40}},
+        )
+        assert prof_ok.status_code == 200
+        assert prof_ok.json()["profile"]["weekly_hours"] == 40
+        ok_sess = request_body(turns=2)
+        ok_sess["config"]["weeklyHours"] = 40
+        ok_sess["orchestratorEnabled"] = False
+        created = client.post(
+            "/api/v1/sessions",
+            json=ok_sess,
+            headers={**headers, "Idempotency-Key": "ok-hours-40"},
+        )
+        assert created.status_code == 202
+        wait_for(client, created.json()["id"], headers)

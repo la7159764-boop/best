@@ -2,7 +2,7 @@
   "paper_applied": "The Data Provenance Initiative (Longpre et al., 2024)",
   "sources": [
     {
-      "file": "D:\\数据\\artifacts\\mvp\\domestic\\data\\consultations.jsonl",
+      "file": "backend/artifacts/mvp/domestic/data/consultations.jsonl",
       "exists": true,
       "size_bytes": 121431,
       "sha256": "bc4eff00ad98042c987ed626945853a6274fca170d178d622f46e36cbbc7ec53",
@@ -13,7 +13,7 @@
       "pii_anonymized": true
     },
     {
-      "file": "D:\\数据\\zhiwu_data_persona_package_v2\\00_全局汇总\\training_sft_all.jsonl",
+      "file": "zhiwu_data_persona_package_v2/00_全局汇总/training_sft_all.jsonl",
       "exists": true,
       "size_bytes": 37471092,
       "sha256": "fe2df1a216af792d5d5e20d4bcc4c13cd0b280322409ad5c3be00afab16f4f8f",

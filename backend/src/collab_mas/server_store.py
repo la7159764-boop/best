@@ -731,9 +731,12 @@ class ServerStore:
                     merged_profile[key] = val
 
             if weekly_hours is not None:
-                preferences["weeklyHours"] = float(weekly_hours)
+                wh_val = float(weekly_hours)
+                if not (0 < wh_val <= 40):
+                    raise ValueError("weekly_hours must be > 0 and <= 40")
+                preferences["weeklyHours"] = wh_val
                 if not explicit_time_constraint:
-                    merged_profile["time_constraint"] = f"每周约{weekly_hours:g}小时"
+                    merged_profile["time_constraint"] = f"每周约{wh_val:g}小时"
             elif weekly_hours_cleared:
                 preferences.pop("weeklyHours", None)
                 if not explicit_time_constraint and re.fullmatch(

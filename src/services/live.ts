@@ -427,6 +427,14 @@ export async function listLiveModels(): Promise<LiveModelsResponse> {
   }
 }
 
+export const MAX_WEEKLY_HOURS = 40
+
+export function clampWeeklyHours(value: unknown, fallback = 8): number {
+  const numeric = Number(value)
+  const safe = Number.isFinite(numeric) && numeric > 0 ? numeric : fallback
+  return Math.max(1, Math.min(MAX_WEEKLY_HOURS, safe))
+}
+
 export async function matchLivePersonas(input: {
   major?: string
   grade?: number | string
@@ -447,7 +455,7 @@ export async function matchLivePersonas(input: {
     topK: input.topK ?? 6,
   }
   if (typeof input.weeklyHours === 'number' && Number.isFinite(input.weeklyHours) && input.weeklyHours > 0) {
-    payload.weeklyHours = input.weeklyHours
+    payload.weeklyHours = Math.min(MAX_WEEKLY_HOURS, input.weeklyHours)
   }
   const raw = await request('/personas/match', { method: 'POST', data: payload, timeoutMs: 8000 })
   const obj = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {}
@@ -491,7 +499,7 @@ export async function recommendLiveTeachers(input: {
   const payload: Record<string, unknown> = {
     major: (input.major ?? '').trim(),
     grade: input.grade ?? 2,
-    weeklyHours: Math.max(1, Math.min(80, Number(input.weeklyHours) || 8)),
+    weeklyHours: clampWeeklyHours(input.weeklyHours),
     goal: (input.goal ?? '').trim(),
     background: (input.background ?? '').trim(),
     courses: (input.courses ?? []).filter((c) => c.trim()).slice(0, 20),
@@ -527,7 +535,7 @@ export async function recommendLiveQuestions(input: {
   const payload: Record<string, unknown> = {
     major: (input.major ?? '').trim(),
     grade: input.grade ?? 2,
-    weeklyHours: Math.max(1, Math.min(80, Number(input.weeklyHours) || 8)),
+    weeklyHours: clampWeeklyHours(input.weeklyHours),
     goal: (input.goal ?? '').trim(),
     background: (input.background ?? '').trim(),
     courses: (input.courses ?? []).filter((c) => c.trim()).slice(0, 20),
@@ -647,7 +655,8 @@ export async function pauseLive(id: string, expectedVersion?: number, reason?: s
   } catch (error) {
     if (error instanceof LiveError && error.status === 409) {
       const latest = await getLiveSnapshot(id)
-      return rememberLiveSnapshot(latest)
+      rememberLiveSnapshot(latest)
+      throw new LiveError('另一窗口或导师刚更新了本场讨论，已同步最新状态，请确认后再暂停。', 409)
     }
     throw error
   }
@@ -688,7 +697,11 @@ export async function resumeLive(id: string, expectedVersion: number) {
     const response = await authorized(path + '/resume', 'POST', { expectedVersion }, 35000)
     return rememberLiveSnapshot(readSnapshot(response, 'live', id))
   } catch (error) {
-    if (error instanceof LiveError && error.status === 409) return rememberLiveSnapshot(await getLiveSnapshot(id))
+    if (error instanceof LiveError && error.status === 409) {
+      const latest = await getLiveSnapshot(id)
+      rememberLiveSnapshot(latest)
+      throw new LiveError('另一窗口或导师刚更新了本场讨论，已同步最新状态，请核对后再继续。', 409)
+    }
     throw error
   }
 }

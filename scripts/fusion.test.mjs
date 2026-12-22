@@ -150,6 +150,8 @@ test('Live 7 大联调契约：深度/思考摘要/highlightSpans/暂停追问�
         text: '建议先完成 2 周基线复现并记录日志。',
         highlightSpans: [{ text: '先完成 2 周基线复现', kind: 'action' }],
         thinkingSummary: '结合每周 8 小时约束评估科研入门路径。',
+        ruleFallback: true,
+        generationSource: 'deterministic_fallback',
         decision: { action: 'supplement', reason: '指定导师回应追问', evidenceIds: ['ev-1'] },
         progressAfter: { currentTopic: '行动收敛', coveredTopics: ['明确诉求', '行动收敛'], openQuestions: ['核对最新官网'], remainingTurns: 4 },
         stateChanges: [],
@@ -157,6 +159,9 @@ test('Live 7 大联调契约：深度/思考摘要/highlightSpans/暂停追问�
     ],
   })
   assert.equal(afterFollowup.convergenceNote, '导师已结合最新追问约束给出可执行清单。')
+  assert.equal(afterFollowup.turns[0].ruleFallback, undefined)
+  assert.equal(afterFollowup.turns[1].ruleFallback, true)
+  assert.equal(afterFollowup.turns[1].generationSource, 'deterministic_fallback')
 
   const res = resultSchema.parse({
     sessionId: 'rt-fusion-test',

@@ -1,8 +1,12 @@
 # 智晤圆桌
 
+## 三维咨询室与圆桌服务
+
+保留桌面与移动端角色、日夜咨询室和起坐动作。生成结果和导出文件用 `generationSource` 和 `ruleFallback` 区分模型原答、改写、本地规则与规则接替。创建、资料更新与推荐使用统一的每周 40 小时上限。暂停和恢复遇到版本冲突时先刷新，并提示用户确认。
+
 ## 前后端整合版
 
-本版采用 [三维咨询室前端](https://github.com/la7159764-boop/zhiwu-roundtable/commit/ff6dfeb) 和基于[项目主线](https://github.com/7sevenLeaf/zhiwu-roundtable/commit/e61dc5e) 的国赛修订版后端（c604b93）。本地与在线圆桌共用每周时间约束的解析规则，支持结案追问、发言反馈、去标识导出和删除同步提示。
+本版采用 [三维咨询室前端](https://github.com/la7159764-boop/zhiwu-roundtable/commit/ff6dfeb) 和基于[项目主线](https://github.com/7sevenLeaf/zhiwu-roundtable/commit/e61dc5e) 的国赛修订版后端（c604b93，另整合 6d4529c 的接口和测试修订）。本地与在线圆桌共用每周时间约束的解析规则，支持结案追问、发言反馈、去标识导出和删除同步提示。
 
 解压后按下方[本地启动与真实联调](#本地启动与真实联调)安装依赖。运行 `npm run dev` 同时启动前后端。首次实时推理需另行下载模型权重。只体验本地圆桌与回放可运行 `npm ci` 和 `npm run dev:frontend`。
 

@@ -226,6 +226,24 @@ test('UI/CSS 守卫: FeedbackSurveyCard 无默认满分预填，具备删除与�
   assert.ok(card.includes('删除本场反馈'), '界面应提供删除本场反馈入口')
   assert.ok(card.includes('exportDeidentified = ref(true)'), '导出默认应开启去标识')
   assert.ok(card.includes('exportScopeAll = ref(false)'), '导出默认应限定当前场次')
+  assert.equal(card.includes('内容深度'), false, 'FeedbackSurveyCard 不得残留与 feedback.ts 不一致的「内容深度」标签')
+  assert.ok(card.includes('{{ dim.label }}'), 'FeedbackSurveyCard 应直接复用 FEEDBACK_DIMENSIONS.label')
+
+  const exportedJson = JSON.parse(buildFeedbackReportJson({ deidentify: true }))
+  assert.equal(exportedJson.dimensionLabels.contentDepth, '建议可执行度')
+  assert.equal(exportedJson.dimensionLabels.evidenceTrust, '证据可信度')
+})
+
+test('实时会话冲突、时长上限及桌面与移动模型许可登记', () => {
+  const liveSrc = readRepoFile('../src/services/live.ts')
+  assert.equal(liveSrc.includes('Math.min(80'), false, 'live.ts 不得残留 weeklyHours 上限 80')
+  assert.ok(liveSrc.includes('请确认后再暂停'), 'pauseLive 遇 409 应同步快照并抛出冲突提示')
+  assert.ok(liveSrc.includes('请核对后再继续'), 'resumeLive 遇 409 应同步快照并抛出冲突提示')
+
+  const licenseTxt = readRepoFile('../public/licenses/seminar-models.txt')
+  for (const glb of ['white-person.glb', 'student-f.glb', 'student-m.glb', 'teacher-f.glb', 'teacher-m.glb', 'anatomy/mobile/']) {
+    assert.ok(licenseTxt.includes(glb), `seminar-models.txt 缺少登记项: ${glb}`)
+  }
 })
 
 test('UI/CSS 守卫: 320px/360px 案例按钮不竖向折行且标题不挤压按钮', () => {
